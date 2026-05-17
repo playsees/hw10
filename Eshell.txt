@@ -1,0 +1,27 @@
+1> code_lock_v4:start_link([1,2,3]).
+{ok,<0.84.0>}
+2> code_lock_v4:button(1).
+ok
+3> code_lock_v4:button(2).
+ok
+4> code_lock_v4:button(3).
+ok
+5> code_lock_v4:change_code([4,5,6]).
+ok
+6> timer:sleep(10000).
+ok
+7> code_lock_v4:button(9).
+error
+8> code_lock_v4:button(9).
+error
+9> code_lock_v4:button(9).
+suspended
+10> timer:sleep(10000).
+ok
+11> code_lock_v4:button(4).
+ok
+12> code_lock_v4:button(5).
+ok
+13> code_lock_v4:button(6).
+ok
+14> 
